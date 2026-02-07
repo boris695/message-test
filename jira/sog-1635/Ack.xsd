@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Change history:
+1.0 (14.03.2025): Initial draft
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:cm="http://rpass.com/EN16986/Common"
+    xmlns="http://rpass.com/EN16986/Ack"
+    targetNamespace="http://rpass.com/EN16986/Ack"
+    elementFormDefault="unqualified"
+    version="1.0">
+    
+    <xsd:import namespace="http://rpass.com/EN16986/Common" schemaLocation="Common.xsd"/>
+    
+    <xsd:complexType name="AckAdu">
+        <xsd:sequence>
+            <xsd:element name="apduIdentifier" type="cm:Int8Unsigned"/>
+            <xsd:element name="apduAckCode" type="ApduReasonCode"/>
+            <xsd:element name="issues" minOccurs="0">
+                <xsd:complexType>
+                    <xsd:sequence minOccurs="1" maxOccurs="1000">
+                        <xsd:element name="SEQUENCE">
+                            <xsd:complexType>
+                                <xsd:sequence>
+                                    <xsd:element name="issueAduIdentifier" type="cm:Int8Unsigned"/>
+                                    <xsd:element name="issueLocation">
+                                        <xsd:simpleType>
+                                            <xsd:restriction base="xsd:string">
+                                                <xsd:minLength value="0"/>
+                                                <xsd:maxLength value="512"/>
+                                            </xsd:restriction>
+                                        </xsd:simpleType>
+                                    </xsd:element>
+                                    <xsd:element name="issueContent">
+                                        <xsd:simpleType>
+                                            <xsd:restriction base="xsd:string">
+                                                <xsd:minLength value="0"/>
+                                                <xsd:maxLength value="1024"/>
+                                            </xsd:restriction>
+                                        </xsd:simpleType>
+                                    </xsd:element>
+                                    <xsd:element name="issueCode" type="AduReasonCode"/>
+                                    <xsd:element name="issueText" minOccurs="0">
+                                        <xsd:simpleType>
+                                            <xsd:restriction base="xsd:string">
+                                                <xsd:minLength value="0"/>
+                                                <xsd:maxLength value="1024"/>
+                                            </xsd:restriction>
+                                        </xsd:simpleType>
+                                    </xsd:element>
+                                </xsd:sequence>
+                            </xsd:complexType>
+                        </xsd:element>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="actionCode" type="cm:ActionCodeSend"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    
+    <xsd:simpleType name="ApduReasonCode">
+        <xsd:restriction base="xsd:unsignedByte">
+            <xsd:minInclusive value="1"/>
+            <xsd:maxInclusive value="19"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="AduReasonCode">
+        <xsd:restriction base="xsd:unsignedShort">
+            <xsd:minInclusive value="0"/>
+            <xsd:maxInclusive value="4000"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+</xsd:schema>

@@ -1,0 +1,30 @@
+<InfoExchange>
+    <infoExchangeContent>
+        <apci>
+            <aidIdentifier>17</aidIdentifier>
+            <apduOriginator>
+                <countryCode>1001010000</countryCode>
+                <providerIdentifier>1</providerIdentifier>
+            </apduOriginator>
+            <informationSenderId>
+                <countryCode>1001010000</countryCode>
+                <providerIdentifier>1</providerIdentifier>
+            </informationSenderId>
+            <informationRecipientId>
+                <countryCode>1011001010</countryCode>
+                <providerIdentifier>105</providerIdentifier>
+            </informationRecipientId>
+            <apduIdentifier>1234567890</apduIdentifier>
+            <apduDate>20250813020100.000Z</apduDate>
+        </apci>
+        <adus>
+            <ackAdus>
+                <AckAdu>
+                    <apduIdentifier>2000000000000000000</apduIdentifier>
+                    <apduAckCode>2</apduAckCode>
+                    <actionCode>0</actionCode>
+                </AckAdu>
+            </ackAdus>
+        </adus>
+    </infoExchangeContent>
+</InfoExchange>

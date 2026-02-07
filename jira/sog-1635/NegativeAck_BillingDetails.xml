@@ -1,0 +1,37 @@
+<infoExchangeContent>
+    <apci>
+      <aidIdentifier>6</aidIdentifier>
+      <apduOriginator>
+        <countryCode>1010101010</countryCode>
+        <providerIdentifier>1</providerIdentifier>
+      </apduOriginator>
+      <informationSenderId>
+        <countryCode>1010101010</countryCode>
+        <providerIdentifier>1</providerIdentifier>
+      </informationSenderId>
+      <informationRecipientId>
+        <countryCode>1011001010</countryCode>
+        <providerIdentifier>105</providerIdentifier>
+      </informationRecipientId>
+      <apduIdentifier>1234567890</apduIdentifier>
+      <apduDate>20250813020100.000Z</apduDate>
+    </apci>
+    <adus>
+      <ackAdus>
+        <AckAdu>
+          <apduIdentifier>2000000000000000000</apduIdentifier>
+          <apduAckCode>6</apduAckCode>
+          <issues>
+            <SEQUENCE>
+              <issueAduIdentifier>2000000000000000000</issueAduIdentifier>
+              <issueLocation>/adu</issueLocation>
+              <issueContent>Invalid ADU.</issueContent>
+              <issueCode>100</issueCode>
+              <issueText>The exchanged trust object is no longer valid.</issueText>
+            </SEQUENCE>
+          </issues>
+          <actionCode>0</actionCode>
+        </AckAdu>
+      </ackAdus>
+    </adus>
+  </infoExchangeContent>
